@@ -160,6 +160,13 @@ ul, ol { list-style: none; }
 .quote__cta { margin-top: 48px; font-size: 11px; letter-spacing: .08em; font-weight: 500; }
 .quote .spark { color: #fff; margin-top: 14px; }
 
+/* ---------------- STACK ---------------- */
+.stack__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px; }
+.stack__card { grid-column: span 2; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 28px; }
+.stack__card--wide { grid-column: span 3; }
+.stack__card:hover { border-color: var(--red-dark); }
+.stack__no { display: block; font-family: var(--font-display); color: var(--red); font-size: 32px; line-height: 1; margin-bottom: 18px; }
+
 /* ---------------- EXPERIENCE ---------------- */
 .timeline { position: relative; max-width: 960px; margin-left: auto; margin-right: auto; }
 .timeline::before { content: ""; position: absolute; left: 92px; top: 10px; bottom: 10px; width: 1px; background: var(--red-dark); }
@@ -262,6 +269,8 @@ ul, ol { list-style: none; }
   .about__grid { grid-template-columns: 1fr 1.4fr; }
   .quote { grid-column: 1 / -1; }
   .projects__grid { grid-template-columns: repeat(2, 1fr); }
+  .stack__card { grid-column: span 3; }
+  .stack__card:last-child { grid-column: 1 / -1; }
   .nav__status { display: none; }
 }
 
@@ -299,6 +308,7 @@ ul, ol { list-style: none; }
   .section__head { flex-wrap: wrap; gap: 14px; }
   .section__head .line { display: none; }
   .projects__grid { grid-template-columns: 1fr; }
+  .stack__card, .stack__card:last-child { grid-column: 1 / -1; padding: 24px; }
   .form { padding: 22px; }
   .form__row { grid-template-columns: 1fr; }
   .timeline::before { display: none; }
