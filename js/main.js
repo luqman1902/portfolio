@@ -81,16 +81,4 @@ filterBtns.forEach((btn) =>
   })
 );
 
-// ===== Contact form (opens email app — tukar ke Formspree dll jika perlu) =====
-const CONTACT_EMAIL = "hello@yourname.com"; // <-- tukar emel anda
-document.getElementById("contact-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = new FormData(e.target);
-  const subject = data.get("subject") || "Project inquiry";
-  const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`;
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById("formNote").textContent = "Opening your email app… Thank you!";
-  e.target.reset();
-});
-
 document.getElementById("year").textContent = new Date().getFullYear();
