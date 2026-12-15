@@ -7,167 +7,144 @@
   <meta name="description" content="Portfolio of Luqmanul Hakim — Web Developer based in Damansara Perdana, Malaysia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <div class="win">
 
-    <!-- ===== TITLE BAR ===== -->
-    <div class="title">
-      <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-      <span class="t">luqmanul-hakim — portfolio — <span id="titleFile">about.ts</span></span>
+  <!-- ================= HEADER ================= -->
+  <header class="top" id="home">
+    <div class="wrap top__inner">
+      <a href="#home" class="px logo">[LH]</a>
+      <nav class="top__nav" id="nav" aria-label="Main">
+        <a href="#about">about</a>
+        <a href="#stack">stack</a>
+        <a href="#experience">log</a>
+        <a href="#projects">projects</a>
+        <a href="#contact">contact</a>
+      </nav>
+      <span class="live"><i></i>OPEN FOR WORK</span>
+      <button class="top__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">[ menu ]</button>
     </div>
+  </header>
 
-    <div class="main">
-      <!-- ===== ACTIVITY BAR ===== -->
-      <div class="act" aria-hidden="true"><span class="on">▤</span><span>⌕</span><span>⎇</span><span>▷</span><span>⧉</span></div>
-
-      <!-- ===== EXPLORER ===== -->
-      <aside class="side">
-        <h6>EXPLORER</h6>
-        <div class="dir">▾ portfolio</div>
-        <nav id="explorer" aria-label="Sections">
-          <a class="file" href="#about"   data-f="about"><b style="color:#3b82f6">TS</b>about.ts</a>
-          <a class="file" href="#stack"   data-f="stack"><b style="color:var(--num)">{}</b>stack.json</a>
-          <a class="file" href="#experience" data-f="experience"><b style="color:#aaa">≡</b>experience.log</a>
-          <a class="file" href="#projects" data-f="projects"><b style="color:#e34c26">◇</b>projects.html</a>
-          <a class="file" href="#contact" data-f="contact"><b style="color:var(--acc)">$</b>contact.sh</a>
-        </nav>
-
-        <div class="who">
-          <img src="assets/images/pic1.png" alt="Luqmanul Hakim" />
-          <b>Luqmanul Hakim</b><small>Web Developer</small><br />
-          <small><span class="dotg"></span>available for work</small>
+  <!-- ================= HERO / ABOUT ================= -->
+  <main>
+    <section class="wrap hero" id="about">
+      <div class="hero__text">
+        <div class="prompt"><b>~/luqman $</b> cat hello.txt</div>
+        <h1 class="px">Luqmanul<br />Hakim<span class="acc cursor">_</span></h1>
+        <div class="prompt"><b>&gt;</b> Web Developer · Damansara Perdana, MY</div>
+        <p>Hi! I enjoy building simple, useful websites and systems. I like making things that work well and are easy to use — a developer who cares about <b>how it works</b>, not just how it looks.</p>
+        <p class="motto">“Good design is not just how it looks, but how it works.”</p>
+        <div class="cmds">
+          <a class="cmd inv" href="#projects">$ ls ./projects</a>
+          <a class="cmd" href="#contact">$ ./contact.sh</a>
         </div>
-      </aside>
+      </div>
 
-      <!-- ===== EDITOR ===== -->
-      <div class="ed">
-        <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="box photo">
+        <span class="lbl">luqman.jpg — 1086×1448</span>
+        <div class="dither"><img src="assets/images/dp2.jpeg" alt="Portrait of Luqmanul Hakim" /></div>
+        <div class="meta"><span>B.Sc. IT · UiTM</span><span class="acc">● ONLINE</span></div>
+      </div>
+    </section>
 
-        <div class="code">
-          <div class="gut" id="gut" aria-hidden="true"></div>
-
-          <div class="view" id="view">
-
-            <!-- about.ts -->
-            <section class="panel" id="about" data-file="about.ts" data-cmd="whoami" data-out="luqmanul-hakim  —  web developer @ damansara perdana">
-              <pre><span class="c">// Hello, world. 👋</span></pre>
-              <h1 class="bigname">LUQMANUL<br />HAKIM</h1>
-<pre><span class="k">const</span> <span class="f">developer</span> = {
-  <span class="p">name</span>: <span class="s">"Luqmanul Hakim"</span>,
-  <span class="p">role</span>: <span class="s">"Web Developer"</span>,
-  <span class="p">location</span>: <span class="s">"Damansara Perdana, Malaysia"</span>,
-  <span class="p">bio</span>: <span class="s">"Hi! I enjoy building simple, useful websites and systems.
-        I like making things that work well and are easy to use."</span>,
-  <span class="p">motto</span>: <span class="s">"Good design is not just how it looks, but how it works."</span>,
-  <span class="p">education</span>: [
-    {
-      <span class="p">degree</span>: <span class="s">"B.Sc. in Information Technology"</span>,
-      <span class="p">at</span>: <span class="s">"UiTM Shah Alam"</span>,
-      <span class="p">years</span>: <span class="s">"2023–2026"</span>,
-    },
-    {
-      <span class="p">degree</span>: <span class="s">"Matriculation in Physical Science"</span>,
-      <span class="p">at</span>: <span class="s">"Pahang Matriculation College"</span>,
-      <span class="p">years</span>: <span class="s">"2020–2022"</span>,
-    },
-  ],
-};
-
-<span class="k">export default</span> developer;</pre>
-            </section>
-
-            <!-- stack.json -->
-            <section class="panel" id="stack" data-file="stack.json" data-cmd="cat stack.json | jq '.total'" data-out="13">
-              <h2 class="sr">Tech Stack</h2>
-<pre>{
-  <span class="p">"frontend"</span>: [<span class="s">"HTML &amp; CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Tailwind CSS"</span>, <span class="s">"Bootstrap"</span>],
-  <span class="p">"backend"</span>:  [<span class="s">"PHP"</span>, <span class="s">"CodeIgniter"</span>, <span class="s">"Laravel"</span>, <span class="s">"Java"</span>],
-  <span class="p">"tooling"</span>:  [<span class="s">"VSCode"</span>, <span class="s">"Gitlab"</span>, <span class="s">"Github"</span>, <span class="s">"SQLyog"</span>, <span class="s">"DBngin"</span>],
-  <span class="p">"total"</span>: <span class="n">13</span>
-}</pre>
-            </section>
-
-            <!-- experience.log -->
-            <section class="panel" id="experience" data-file="experience.log" data-cmd="git log --career --oneline" data-out="a1f9c03 freelance developer (2026—now)&#10;7e02b6d system developer intern @ smap solutions (2026)">
-              <h2 class="sr">Work Experience</h2>
-<pre><span class="c"># git log --career</span>
-
-<span class="n">commit</span> <span class="s">a1f9c03</span>  <span class="c">(HEAD -&gt; main)</span>
-<span class="k">Role:</span>   Freelance Developer · Self-employed
-<span class="k">Date:</span>   December 2026 — Present
-
-    - Develop responsive and modern websites based on client requirements.
-    - Handle website deployment and provide ongoing maintenance when required.
-
-<span class="n">commit</span> <span class="s">7e02b6d</span>
-<span class="k">Role:</span>   System Developer Intern · Smap Solutions Sdn. Bhd., Bangi
-<span class="k">Date:</span>   April 2026 — August 2026
-
-    - Developed and enhanced enterprise web-based management systems
-      using PHP and the CodeIgniter 3 MVC framework.
-    - Worked on payroll, attendance, leave management, invoicing,
-      reporting, and educational management systems.</pre>
-            </section>
-
-            <!-- projects.html -->
-            <section class="panel" id="projects" data-file="projects.html" data-cmd="open projects.html" data-out="opening 2 live projects…">
-              <h2 class="sr">Selected Projects</h2>
-              <pre><span class="c">&lt;!-- live preview · click a card to open the site --&gt;</span></pre>
-              <div class="proj">
-                <a class="card" href="https://bakery-landing.luqkim29.workers.dev/" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/bake.jpeg" alt="Ema Bakery website preview" />
-                  <div><b>01 · Ema Bakery</b><small>Landing page ↗</small></div>
-                </a>
-                <a class="card" href="https://pinpoint-bowling-20r.pages.dev/" target="_blank" rel="noopener noreferrer">
-                  <img src="assets/images/bowling.jpeg" alt="Pinpoint Bowling website preview" />
-                  <div><b>02 · Pinpoint Bowling</b><small>Bowling website ↗</small></div>
-                </a>
-              </div>
-            </section>
-
-            <!-- contact.sh -->
-            <section class="panel" id="contact" data-file="contact.sh" data-cmd="./contact.sh" data-out="Tell me what you want to build.">
-              <h2 class="sr">Contact</h2>
-<pre><span class="c">#!/bin/bash
-# Got an idea? Let's talk.</span>
-
-<span class="k">EMAIL</span>=<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luqkim29@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer"><span class="s">"luqkim29@gmail.com"</span></a>
-<span class="k">WHATSAPP</span>=<a href="https://wa.me/60108001902?text=Hi%20Luqman%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><span class="s">"+60 10 800 1902"</span></a>
-<span class="k">GITHUB</span>=<a href="https://github.com/luqman1902" target="_blank" rel="noopener noreferrer"><span class="s">"github.com/luqman1902"</span></a>
-<span class="k">LINKEDIN</span>=<a href="https://www.linkedin.com/in/luqmanul-hakim-1b0138346/" target="_blank" rel="noopener noreferrer"><span class="s">"linkedin.com/in/luqmanul-hakim-1b0138346"</span></a>
-<span class="k">INSTAGRAM</span>=<a href="https://www.instagram.com/luqkim_19" target="_blank" rel="noopener noreferrer"><span class="s">"instagram.com/luqkim_19"</span></a>
-<span class="k">LOCATION</span>=<span class="s">"Damansara Perdana, Malaysia"</span>
-
-<span class="f">echo</span> <span class="s">"Tell me what you want to build."</span></pre>
-              <p class="cta"><a class="btn" href="https://wa.me/60108001902?text=Hi%20Luqman%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">$ whatsapp --me ⟶</a>
-                 <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luqkim29@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer">$ mail --send</a></p>
-            </section>
-
-          </div>
-
-          <div class="mini" id="mini" aria-hidden="true"></div>
-        </div>
-
-        <!-- ===== TERMINAL ===== -->
-        <div class="term">
-          <div class="th"><span class="on">TERMINAL</span><span>PROBLEMS <b style="color:var(--acc)">0</b></span><span>OUTPUT</span></div>
-          <pre id="term" aria-live="off"></pre>
-        </div>
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div>
+        HTML &amp; CSS ✦ JAVASCRIPT ✦ TAILWIND CSS ✦ BOOTSTRAP ✦ PHP ✦ CODEIGNITER ✦ LARAVEL ✦ JAVA ✦ VSCODE ✦ GITLAB ✦ GITHUB ✦ SQLYOG ✦ DBNGIN ✦&nbsp;
+        HTML &amp; CSS ✦ JAVASCRIPT ✦ TAILWIND CSS ✦ BOOTSTRAP ✦ PHP ✦ CODEIGNITER ✦ LARAVEL ✦ JAVA ✦ VSCODE ✦ GITLAB ✦ GITHUB ✦ SQLYOG ✦ DBNGIN ✦&nbsp;
       </div>
     </div>
 
-    <!-- ===== STATUS BAR ===== -->
-    <div class="status">
-      <span>⎇ main</span><span>✓ 0 errors</span>
-      <span class="sp">Damansara Perdana, MY</span><span>UTF-8</span><span>© <span id="year">2026</span></span>
+    <!-- ================= STACK + EXPERIENCE ================= -->
+    <div class="wrap two blk">
+      <section class="box pad" id="stack">
+        <h2 class="lbl">stack --tree</h2>
+        <div class="grp">frontend/</div>
+        <ul class="tree">
+          <li><span>├─ HTML &amp; CSS</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>├─ JavaScript</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>├─ Tailwind CSS</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>└─ Bootstrap</span><span class="acc">[ ✓ ]</span></li>
+        </ul>
+        <div class="grp">backend/</div>
+        <ul class="tree">
+          <li><span>├─ PHP</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>├─ CodeIgniter</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>├─ Laravel</span><span class="acc">[ ✓ ]</span></li>
+          <li><span>└─ Java</span><span class="acc">[ ✓ ]</span></li>
+        </ul>
+        <div class="grp">tooling/</div>
+        <p class="tools">VSCode · Gitlab · Github · SQLyog · DBngin</p>
+      </section>
+
+      <section class="box pad" id="experience">
+        <h2 class="lbl">experience --graph</h2>
+        <div class="graph">
+          <div class="node head"><div class="g"><i></i></div><div class="t"><em>HEAD → main · Dec 2026 — now</em><b>Freelance Developer</b><small>Self-employed. Develop responsive and modern websites based on client requirements; handle deployment and ongoing maintenance.</small></div></div>
+          <div class="node"><div class="g"><i></i></div><div class="t"><em>Apr — Aug 2026</em><b>System Developer Intern</b><small>Smap Solutions Sdn. Bhd., Bangi. PHP &amp; CodeIgniter 3 — payroll, attendance, leave, invoicing, reporting and education systems.</small></div></div>
+          <div class="node"><div class="g"><i></i></div><div class="t"><em>2023 — 2026</em><b>B.Sc. in Information Technology</b><small>UiTM Shah Alam</small></div></div>
+          <div class="node last"><div class="g"><i></i></div><div class="t"><em>2020 — 2022</em><b>Matriculation in Physical Science</b><small>Pahang Matriculation College</small></div></div>
+        </div>
+      </section>
     </div>
-  </div>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="wrap blk" id="projects">
+      <h2 class="h2 px">ls -la ./projects <small>2 items</small></h2>
+      <div class="box">
+        <table>
+          <thead><tr><th>#</th><th>PREVIEW</th><th>NAME</th><th>TYPE</th><th>STATUS</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="#">01</td>
+              <td><a href="https://bakery-landing.luqkim29.workers.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/bake.jpeg" alt="" /></a></td>
+              <td data-l="name"><b>ema-bakery</b></td>
+              <td data-l="type">landing page</td>
+              <td class="acc" data-l="status">● live</td>
+              <td><a href="https://bakery-landing.luqkim29.workers.dev/" target="_blank" rel="noopener noreferrer">open ↗</a></td>
+            </tr>
+            <tr>
+              <td data-l="#">02</td>
+              <td><a href="https://pinpoint-bowling-20r.pages.dev/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="assets/images/bowling.jpeg" alt="" /></a></td>
+              <td data-l="name"><b>pinpoint-bowling</b></td>
+              <td data-l="type">bowling website</td>
+              <td class="acc" data-l="status">● live</td>
+              <td><a href="https://pinpoint-bowling-20r.pages.dev/" target="_blank" rel="noopener noreferrer">open ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="wrap blk" id="contact">
+      <div class="contact">
+        <div>
+          <h2 class="px">Got an idea?<br /><span class="acc">Let's talk_</span></h2>
+          <div class="cmds">
+            <a class="cmd inv2" href="https://wa.me/60108001902?text=Hi%20Luqman%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">$ whatsapp --me</a>
+            <a class="cmd ghost2" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luqkim29@gmail.com&amp;su=Project%20inquiry" target="_blank" rel="noopener noreferrer">$ mail --send</a>
+          </div>
+        </div>
+        <ul class="links">
+          <li><b>$</b> email&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=luqkim29@gmail.com" target="_blank" rel="noopener noreferrer">luqkim29@gmail.com</a></li>
+          <li><b>$</b> whatsapp <a href="https://wa.me/60108001902" target="_blank" rel="noopener noreferrer">+60 10 800 1902</a></li>
+          <li><b>$</b> github&nbsp;&nbsp;&nbsp;<a href="https://github.com/luqman1902" target="_blank" rel="noopener noreferrer">github.com/luqman1902</a></li>
+          <li><b>$</b> linkedin <a href="https://www.linkedin.com/in/luqmanul-hakim-1b0138346/" target="_blank" rel="noopener noreferrer">luqmanul-hakim</a></li>
+          <li><b>$</b> insta&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.instagram.com/luqkim_19" target="_blank" rel="noopener noreferrer">@luqkim_19</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>© <span id="year">2026</span> LUQMANUL HAKIM</span>
+  </footer>
 
   <script src="js/main.js"></script>
 </body>
