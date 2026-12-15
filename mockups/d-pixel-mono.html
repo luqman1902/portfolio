@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup D — Pixel Mono</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#050505; --fg:#f2f2f2; --mut:#8a8a8f; --dash:#3a3a3d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font-family:Inter, sans-serif; font-weight:300; overflow-x:hidden; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; }
+  .px { font-family:Silkscreen, monospace; font-weight:400; letter-spacing:.02em; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 48px; }
+  .sec { border-top:1px dashed var(--dash); }
+  .btn { display:inline-flex; gap:40px; align-items:center; border:1px solid var(--fg); padding:12px 18px; font-size:12px; letter-spacing:.06em; text-decoration:none; transition:.2s; }
+  .btn:hover { background:var(--fg); color:var(--bg); }
+  .btn.solid { background:var(--fg); color:var(--bg); }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:30px 0; }
+  .logo { font-size:26px; }
+  .menu { display:flex; align-items:center; gap:16px; font-size:13px; letter-spacing:.08em; }
+  .burger { width:28px; display:grid; gap:6px; } .burger i { height:2px; background:var(--fg); } .burger i:nth-child(2) { width:70%; justify-self:end; }
+
+  .hero { display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:30px; padding:30px 0 70px; min-height:460px; }
+  .hero h1 { font-size:clamp(40px,5.6vw,72px); line-height:1.05; text-transform:uppercase; }
+  .hero p { color:var(--mut); font-size:14px; max-width:340px; margin:22px 0 30px; line-height:1.55; }
+  .tag { font-size:11px; color:var(--mut); letter-spacing:.2em; margin-bottom:14px; }
+
+  /* wireframe cubes */
+  .scene { position:relative; height:360px; perspective:900px; }
+  .cube { position:absolute; width:var(--s); height:var(--s); transform-style:preserve-3d; animation:spin var(--t,18s) linear infinite; }
+  .cube i { position:absolute; inset:0; border:1.5px solid rgba(255,255,255,.75); }
+  .cube.fill i { background:rgba(255,255,255,.08); }
+  .cube i:nth-child(1){ transform:translateZ(calc(var(--s)/2)); }
+  .cube i:nth-child(2){ transform:rotateY(180deg) translateZ(calc(var(--s)/2)); }
+  .cube i:nth-child(3){ transform:rotateY(90deg) translateZ(calc(var(--s)/2)); }
+  .cube i:nth-child(4){ transform:rotateY(-90deg) translateZ(calc(var(--s)/2)); }
+  .cube i:nth-child(5){ transform:rotateX(90deg) translateZ(calc(var(--s)/2)); }
+  .cube i:nth-child(6){ transform:rotateX(-90deg) translateZ(calc(var(--s)/2)); }
+  @keyframes spin { from { transform:rotateX(-24deg) rotateY(0); } to { transform:rotateX(-24deg) rotateY(360deg); } }
+  .dot { position:absolute; width:7px; height:7px; background:#cfcfcf; box-shadow:2px 2px 0 #555; }
+
+  /* recently */
+  .recent { display:grid; grid-template-columns:40px 260px 1fr 130px; gap:34px; padding:50px 0; align-items:stretch; }
+  .vlabel { writing-mode:vertical-rl; rotate:180deg; font-size:20px; letter-spacing:.06em; text-transform:uppercase; }
+  .shot { height:300px; overflow:hidden; border:1px solid var(--dash); }
+  .shot img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) contrast(1.15); transition:.4s; }
+  .shot:hover img { filter:none; }
+  .info h3 { font-size:18px; font-weight:500; letter-spacing:.06em; }
+  .info h3::after { content:""; display:block; width:26px; height:2px; background:var(--fg); margin:14px 0 24px; }
+  .spec { display:grid; grid-template-columns:22px 1fr; gap:10px; font-size:13px; margin-bottom:14px; max-width:420px; line-height:1.5; }
+  .spec span { color:var(--mut); }
+  .spec svg { width:16px; height:16px; stroke:var(--fg); fill:none; stroke-width:1.4; margin-top:2px; }
+  .actions { display:flex; align-items:center; gap:28px; margin-top:30px; }
+  .ul { font-size:11px; letter-spacing:.08em; color:var(--mut); text-decoration:underline; text-underline-offset:4px; }
+  .ghost { border:1px solid var(--dash); border-right:0; border-radius:10px 0 0 10px; position:relative; }
+  .ghost::before { content:"</>"; position:absolute; inset:0; display:grid; place-items:center; font:400 40px Silkscreen; color:#2a2a2d; }
+  .pager { display:flex; gap:8px; margin-top:20px; } .pager i { width:22px; height:3px; background:var(--dash); } .pager i.on { background:var(--fg); }
+
+  /* why */
+  .why { display:grid; grid-template-columns:260px 1fr; gap:60px; padding:56px 0; align-items:center; }
+  .mark { display:grid; grid-template-columns:repeat(5,40px); gap:4px; }
+  .mark i { height:40px; }
+  .mark i.b { background:var(--fg); } .mark i.r { background:var(--fg); border-radius:50%; }
+  .why h3 { font-size:16px; font-weight:500; letter-spacing:.08em; margin-bottom:22px; }
+  .why p { color:var(--mut); font-size:14px; max-width:520px; line-height:1.6; margin-bottom:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .chips span { font-size:11px; border:1px solid var(--dash); padding:6px 10px; letter-spacing:.04em; }
+
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); padding:40px 0; }
+  .stats div { text-align:center; border-left:1px dashed var(--dash); }
+  .stats div:first-child { border-left:0; }
+  .stats b { display:block; font-size:44px; }
+  .stats span { color:var(--mut); font-size:12px; }
+
+  /* exp */
+  .exp { padding:50px 0; display:grid; grid-template-columns:260px 1fr; gap:60px; }
+  .exp h3 { font-size:22px; }
+  .row { display:grid; grid-template-columns:180px 1fr; gap:20px; padding:18px 0; border-bottom:1px dashed var(--dash); }
+  .row em { font-style:normal; color:var(--mut); font-size:12px; letter-spacing:.06em; }
+  .row b { font-weight:500; display:block; } .row small { color:var(--mut); font-size:13px; }
+
+  footer { display:flex; justify-content:space-between; gap:20px; padding:30px 0 40px; font-size:11px; letter-spacing:.06em; color:var(--mut); }
+  footer a { color:var(--fg); text-decoration:underline; text-underline-offset:3px; margin-right:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo px">LH_</div><div class="menu">MENU <span class="burger"><i></i><i></i></span></div></nav>
+
+  <section class="hero">
+    <div>
+      <div class="tag">// WEB DEVELOPER · DAMANSARA PERDANA, MY</div>
+      <h1 class="px">Luqmanul<br>Hakim<br>Builds Web</h1>
+      <p>I build simple, useful websites and systems — things that work well and are easy to use.</p>
+      <a class="btn" href="#">BROWSE PROJECTS <span>↗</span></a>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="cube" style="--s:110px;left:12%;top:70px;--t:22s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube" style="--s:80px;left:34%;top:20px;--t:16s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube fill" style="--s:60px;left:30%;top:220px;--t:12s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube" style="--s:90px;left:52%;top:170px;--t:20s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cube fill" style="--s:150px;left:66%;top:20px;--t:26s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <i class="dot" style="left:28%;top:30px"></i><i class="dot" style="left:46%;top:12px"></i><i class="dot" style="left:58%;top:60px"></i>
+      <i class="dot" style="left:8%;top:240px"></i><i class="dot" style="left:48%;top:300px"></i><i class="dot" style="left:72%;top:260px"></i>
+      <i class="dot" style="left:88%;top:220px"></i><i class="dot" style="left:62%;top:330px"></i><i class="dot" style="left:20%;top:320px"></i>
+    </div>
+  </section>
+
+  <section class="sec recent">
+    <div class="vlabel px">Recently Shipped</div>
+    <div class="shot"><img src="../assets/images/bake.jpeg" alt=""></div>
+    <div class="info">
+      <h3>EMA BAKERY</h3>
+      <div class="spec"><svg viewBox="0 0 16 16"><path d="M8 1l6 3.5v7L8 15l-6-3.5v-7z"/></svg><div><span>Type:</span> Landing page</div></div>
+      <div class="spec"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12"/><path d="M6 6l-2 2 2 2M10 6l2 2-2 2"/></svg><div><span>Live:</span> bakery-landing.workers.dev</div></div>
+      <div class="spec"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c3 3.5 3 9.5 0 13M8 1.5c-3 3.5-3 9.5 0 13"/></svg><div><span>Hosting:</span> Cloudflare Workers</div></div>
+      <div class="spec"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 5v.5"/></svg><div><span>Description:</span> A landing page for a bakery brand, with menu and order call-to-action.</div></div>
+      <div class="actions"><a class="btn solid" href="#">VIEW LIVE <span>↗</span></a><a class="ul" href="#">SOURCE ON GITHUB</a></div>
+      <div class="pager"><i class="on"></i><i></i></div>
+    </div>
+    <div class="ghost"></div>
+  </section>
+
+  <section class="sec why">
+    <div class="mark" aria-hidden="true">
+      <i class="r"></i><i></i><i class="b"></i><i></i><i class="r"></i>
+      <i class="b"></i><i class="r"></i><i></i><i class="r"></i><i class="b"></i>
+      <i></i><i class="b"></i><i class="r"></i><i class="b"></i><i></i>
+      <i class="b"></i><i class="r"></i><i></i><i class="r"></i><i class="b"></i>
+      <i class="r"></i><i></i><i class="b"></i><i></i><i class="r"></i>
+    </div>
+    <div>
+      <h3>WHY AND HOW?</h3>
+      <p>I care about how it works, not just how it looks. Clean code, simple structure and systems that are easy to maintain.</p>
+      <div class="chips"><span>HTML &amp; CSS</span><span>JavaScript</span><span>Tailwind</span><span>Bootstrap</span><span>PHP</span><span>CodeIgniter</span><span>Laravel</span><span>Java</span><span>Git</span><span>SQLyog</span></div>
+    </div>
+  </section>
+
+  <section class="sec stats">
+    <div><b class="px">2</b><span>live projects</span></div>
+    <div><b class="px">13</b><span>tools in my stack</span></div>
+    <div><b class="px">1</b><span>internship completed</span></div>
+    <div><b class="px">2026</b><span>B.Sc. IT, UiTM</span></div>
+  </section>
+
+  <section class="sec exp">
+    <h3 class="px">Experience</h3>
+    <div>
+      <div class="row"><em>DEC 2026 — NOW</em><div><b>Freelance Developer</b><small>Self-employed · responsive websites, deployment &amp; maintenance</small></div></div>
+      <div class="row"><em>APR — AUG 2026</em><div><b>System Developer Intern</b><small>Smap Solutions Sdn. Bhd. · PHP, CodeIgniter 3</small></div></div>
+      <div class="row"><em>2023 — 2026</em><div><b>B.Sc. in Information Technology</b><small>UiTM Shah Alam</small></div></div>
+    </div>
+  </section>
+
+  <footer class="sec"><div><a href="#">PROJECTS</a><a href="#">ABOUT</a><a href="#">CONTACT</a></div><div>© 2026 LUQMANUL HAKIM · WRITE ME: <a href="#">EMAIL</a></div><div><a href="#">GITHUB</a><a href="#">LINKEDIN</a></div></footer>
+</div>
+</body>
+</html>

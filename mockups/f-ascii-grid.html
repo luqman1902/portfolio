@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup F — ASCII Grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#efeee8; --fg:#0d0d0d; --mut:#6e6e6a; --acc:#ff4d00; --ln:#0d0d0d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font:400 13px/1.6 "Space Mono", monospace; overflow-x:hidden;
+    background-image:radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.3px); background-size:18px 18px; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; }
+  .px { font-family:"Pixelify Sans", monospace; font-weight:700; letter-spacing:.01em; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 36px; }
+  .box { border:1.5px solid var(--ln); background:var(--bg); position:relative; }
+  .box > .lbl { position:absolute; top:-11px; left:16px; background:var(--bg); padding:0 8px; font-size:11px; font-weight:700; letter-spacing:.1em; }
+  .acc { color:var(--acc); }
+
+  header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; border-bottom:1.5px solid var(--ln); font-size:12px; }
+  header nav { display:flex; gap:22px; } header nav a { text-decoration:none; } header nav a::before { content:"./"; color:var(--mut); }
+  .live { display:flex; align-items:center; gap:8px; } .live i { width:8px; height:8px; background:var(--acc); animation:bl 1.2s steps(1) infinite; } @keyframes bl { 50% { opacity:.2; } }
+
+  .hero { display:grid; grid-template-columns:1.4fr 1fr; gap:36px; padding:50px 0 40px; align-items:stretch; }
+  .hero h1 { font-size:clamp(56px,9vw,128px); line-height:.86; text-transform:uppercase; }
+  .prompt { margin:26px 0 10px; font-size:14px; } .prompt b { color:var(--acc); }
+  .hero p { max-width:520px; color:#333; }
+  .cmds { display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .cmd { border:1.5px solid var(--ln); padding:10px 16px; text-decoration:none; font-weight:700; font-size:12px; box-shadow:4px 4px 0 var(--ln); transition:.15s; }
+  .cmd:hover { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ln); }
+  .cmd.inv { background:var(--fg); color:var(--bg); }
+  .photo { padding:14px; display:flex; flex-direction:column; }
+  .dither { position:relative; flex:1; min-height:320px; overflow:hidden; background:#fff; }
+  .dither img { width:100%; height:100%; object-fit:cover; object-position:top; filter:grayscale(1) contrast(1.6) brightness(1.05); }
+  .dither::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); mix-blend-mode:multiply; }
+  .meta { display:flex; justify-content:space-between; font-size:11px; margin-top:10px; }
+
+  .marquee { border-top:1.5px solid var(--ln); border-bottom:1.5px solid var(--ln); overflow:hidden; white-space:nowrap; padding:10px 0; background:var(--fg); color:var(--bg); }
+  .marquee div { display:inline-block; animation:mq 30s linear infinite; font-size:13px; letter-spacing:.06em; }
+  @keyframes mq { to { transform:translateX(-50%); } }
+
+  section.blk { padding:56px 0 10px; }
+  .h2 { font-size:38px; margin-bottom:28px; display:flex; gap:14px; align-items:baseline; } .h2 small { font:400 12px "Space Mono"; color:var(--mut); }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .box.pad { padding:26px 24px 22px; }
+  .bar { display:grid; grid-template-columns:130px 1fr; gap:10px; margin-bottom:6px; }
+  .bar span:last-child { letter-spacing:-.5px; }
+  .grp { color:var(--mut); font-size:11px; margin:14px 0 6px; } .grp:first-of-type { margin-top:0; }
+
+  .graph { font-size:13px; }
+  .node { display:grid; grid-template-columns:34px 1fr; }
+  .node .g { position:relative; } .node .g::before { content:""; position:absolute; left:8px; top:0; bottom:0; width:1.5px; background:var(--ln); }
+  .node .g i { position:absolute; left:3px; top:6px; width:12px; height:12px; border:1.5px solid var(--ln); background:var(--bg); border-radius:50%; }
+  .node.head .g i { background:var(--acc); border-color:var(--acc); }
+  .node .t { padding-bottom:20px; } .node .t b { display:block; } .node .t em { font-style:normal; color:var(--acc); font-size:11px; } .node .t small { color:#444; display:block; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11px; color:var(--mut); font-weight:400; padding:8px 10px; border-bottom:1.5px solid var(--ln); }
+  td { padding:14px 10px; border-bottom:1px dashed #999; vertical-align:middle; }
+  tr:hover td { background:#fff; }
+  td img { width:120px; aspect-ratio:16/10; object-fit:cover; border:1.5px solid var(--ln); filter:grayscale(1); transition:.2s; } tr:hover td img { filter:none; }
+  td a { font-weight:700; }
+
+  .contact { margin:60px 0 0; background:var(--fg); color:var(--bg); padding:56px 40px; display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; }
+  .contact h2 { font-size:clamp(40px,6vw,80px); line-height:.9; }
+  .contact pre { font:inherit; line-height:2; } .contact pre b { color:var(--acc); font-weight:400; }
+  footer { display:flex; justify-content:space-between; padding:22px 0 40px; font-size:11px; color:var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="px" style="font-size:20px">[LH]</span>
+    <nav><a href="#">about</a><a href="#">stack</a><a href="#">log</a><a href="#">projects</a><a href="#">contact</a></nav>
+    <span class="live"><i></i>OPEN FOR WORK</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="prompt"><b>~/luqman $</b> cat hello.txt</div>
+      <h1 class="px">Luqmanul<br>Hakim<span class="acc">_</span></h1>
+      <div class="prompt"><b>&gt;</b> Web Developer · Damansara Perdana, MY</div>
+      <p>Hi! I enjoy building simple, useful websites and systems. I like making things that work well and are easy to use — a developer who cares about <b>how it works</b>, not just how it looks.</p>
+      <div class="cmds"><a class="cmd inv" href="#">$ ls ./projects</a><a class="cmd" href="#">$ ./contact.sh</a></div>
+    </div>
+    <div class="box photo"><span class="lbl">luqman.jpg — 1086×1448</span>
+      <div class="dither"><img src="../assets/images/pic1.png" alt=""></div>
+      <div class="meta"><span>B.Sc. IT · UiTM</span><span class="acc">● ONLINE</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="marquee"><div>
+  HTML &amp; CSS ✦ JAVASCRIPT ✦ TAILWIND CSS ✦ BOOTSTRAP ✦ PHP ✦ CODEIGNITER ✦ LARAVEL ✦ JAVA ✦ VSCODE ✦ GITLAB ✦ GITHUB ✦ SQLYOG ✦ DBNGIN ✦&nbsp;
+  HTML &amp; CSS ✦ JAVASCRIPT ✦ TAILWIND CSS ✦ BOOTSTRAP ✦ PHP ✦ CODEIGNITER ✦ LARAVEL ✦ JAVA ✦ VSCODE ✦ GITLAB ✦ GITHUB ✦ SQLYOG ✦ DBNGIN ✦&nbsp;
+</div></div>
+
+<div class="wrap">
+  <section class="blk two">
+    <div class="box pad"><span class="lbl">stack --tree</span>
+      <div class="grp">frontend/</div>
+      <div class="bar"><span>├─ HTML &amp; CSS</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>├─ JavaScript</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>├─ Tailwind CSS</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>└─ Bootstrap</span><span class="acc">[ ✓ ]</span></div>
+      <div class="grp">backend/</div>
+      <div class="bar"><span>├─ PHP</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>├─ CodeIgniter</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>├─ Laravel</span><span class="acc">[ ✓ ]</span></div>
+      <div class="bar"><span>└─ Java</span><span class="acc">[ ✓ ]</span></div>
+      <div class="grp">tooling/</div>
+      <div style="padding-left:4px">VSCode · Gitlab · Github · SQLyog · DBngin</div>
+    </div>
+
+    <div class="box pad"><span class="lbl">git log --graph</span>
+      <div class="graph">
+        <div class="node head"><div class="g"><i></i></div><div class="t"><em>HEAD → main · Dec 2026 — now</em><b>Freelance Developer</b><small>Self-employed. Responsive websites, deployment &amp; maintenance.</small></div></div>
+        <div class="node"><div class="g"><i></i></div><div class="t"><em>Apr — Aug 2026</em><b>System Developer Intern</b><small>Smap Solutions Sdn. Bhd., Bangi. PHP &amp; CodeIgniter 3 — payroll, attendance, leave, invoicing.</small></div></div>
+        <div class="node"><div class="g"><i></i></div><div class="t"><em>2023 — 2026</em><b>B.Sc. in Information Technology</b><small>UiTM Shah Alam</small></div></div>
+        <div class="node"><div class="g" style="height:30px"><i></i></div><div class="t"><em>2020 — 2022</em><b>Matriculation in Physical Science</b><small>Pahang Matriculation College</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 class="h2 px">ls -la ./projects <small>2 items</small></h2>
+    <div class="box">
+      <table>
+        <tr><th>#</th><th>PREVIEW</th><th>NAME</th><th>TYPE</th><th>STATUS</th><th></th></tr>
+        <tr><td>01</td><td><img src="../assets/images/bake.jpeg" alt=""></td><td><b>ema-bakery</b></td><td>landing page</td><td class="acc">● live</td><td><a href="#">open ↗</a></td></tr>
+        <tr><td>02</td><td><img src="../assets/images/bowling.jpeg" alt=""></td><td><b>pinpoint-bowling</b></td><td>bowling website</td><td class="acc">● live</td><td><a href="#">open ↗</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="px">Got an idea?<br><span class="acc">Let's talk_</span></h2>
+    <pre><b>$</b> email    luqkim29@gmail.com
+<b>$</b> whatsapp +60 10 800 1902
+<b>$</b> github   github.com/luqman1902
+<b>$</b> linkedin luqmanul-hakim</pre>
+  </section>
+  <footer><span>© 2026 LUQMANUL HAKIM</span><span>exit 0</span></footer>
+</div>
+</body>
+</html>

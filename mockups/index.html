@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pilih Mockup</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui, sans-serif; background:#1b1b1d; color:#fff; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:10px; padding:14px 20px; align-items:center; border-bottom:1px solid #333; }
+  header h1 { font-size:14px; margin-right:auto; letter-spacing:.06em; }
+  button { background:#2a2a2d; color:#fff; border:1px solid #444; padding:9px 16px; border-radius:6px; cursor:pointer; font-weight:600; }
+  button.on { background:#ec2227; border-color:#ec2227; }
+  iframe { flex:1; width:100%; border:0; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PILIH MOCKUP</h1>
+  <button class="on" data-src="d-pixel-mono.html">D · Pixel Mono</button>
+  <button data-src="e-ide.html">E · IDE</button>
+  <button data-src="f-ascii-grid.html">F · ASCII Grid</button>
+  <span style="width:1px;height:24px;background:#444;margin:0 6px"></span>
+  <button data-src="a-paper-collage.html">A</button>
+  <button data-src="b-dark-poster.html">B</button>
+  <button data-src="c-editorial-zine.html">C</button>
+</header>
+<iframe id="f" src="d-pixel-mono.html" title="Mockup"></iframe>
+<script>
+  document.querySelectorAll("button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    document.getElementById("f").src = b.dataset.src;
+  });
+</script>
+</body>
+</html>

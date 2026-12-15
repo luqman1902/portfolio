@@ -1,84 +1,89 @@
-// ===== Navbar: scroll state + mobile menu + active link =====
-const nav = document.getElementById("nav");
-const toggle = document.getElementById("navToggle");
-const links = document.getElementById("navLinks");
-
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("is-scrolled", window.scrollY > 40);
-});
-
-toggle.addEventListener("click", () => {
-  toggle.classList.toggle("is-open");
-  links.classList.toggle("is-open");
-});
-links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    toggle.classList.remove("is-open");
-    links.classList.remove("is-open");
-  })
-);
-
-const sections = document.querySelectorAll("section[id]");
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      links.querySelectorAll("a").forEach((a) =>
-        a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id)
-      );
-    });
-  },
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-sections.forEach((s) => navObserver.observe(s));
-
-// ===== Reveal on scroll =====
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-// ===== Animated counters =====
-const counters = document.querySelectorAll("[data-count]");
-const countObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    const target = +el.dataset.count;
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / 1400, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-    countObserver.unobserve(el);
-  });
-});
-counters.forEach((c) => countObserver.observe(c));
-
-// ===== Project filter =====
-const filterBtns = document.querySelectorAll("#filters button");
-const cards = document.querySelectorAll("#projectsGrid .card");
-filterBtns.forEach((btn) =>
-  btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    const f = btn.dataset.filter;
-    cards.forEach((card) => {
-      const show = f === "all" || card.dataset.cat === f;
-      card.classList.toggle("is-hidden", !show);
-      if (show) card.classList.add("is-visible");
-    });
-  })
-);
+// ===== IDE-style portfolio: tabs, explorer, line numbers, terminal =====
+const panels = [...document.querySelectorAll(".panel")];
+const tabsEl = document.getElementById("tabs");
+const viewEl = document.getElementById("view");
+const gutEl = document.getElementById("gut");
+const miniEl = document.getElementById("mini");
+const termEl = document.getElementById("term");
+const titleEl = document.getElementById("titleFile");
+const codeEl = document.querySelector(".code");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Tabs (built from the panels so HTML stays the single source of truth)
+tabsEl.innerHTML = panels
+  .map((p) => `<button class="tab" role="tab" data-f="${p.id}">${p.dataset.file}</button>`)
+  .join("");
+
+// Minimap (decorative)
+miniEl.innerHTML = Array.from({ length: 30 }, (_, i) =>
+  `<i style="width:${30 + ((i * 37) % 60)}%"></i>`
+).join("");
+
+let typing;
+let current = null;
+
+function lineCount() {
+  const lh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lh")) || 22;
+  return Math.max(24, Math.ceil(viewEl.scrollHeight / lh));
+}
+
+function typeCommand(panel) {
+  clearInterval(typing);
+  const cmd = panel.dataset.cmd;
+  const out = panel.dataset.out;
+  const base = `<span class="pr">luqman@portfolio</span>:<span style="color:#7fd1ff">~</span>$ `;
+  const done = () => {
+    termEl.innerHTML = base + cmd + "\n" + out + "\n" + base + '<span class="cur"></span>';
+  };
+  if (reduceMotion) return done();
+  let i = 0;
+  typing = setInterval(() => {
+    i++;
+    termEl.innerHTML = base + cmd.slice(0, i) + '<span class="cur"></span>';
+    if (i >= cmd.length) {
+      clearInterval(typing);
+      done();
+    }
+  }, 45);
+}
+
+function show(id, updateHash = true) {
+  const panel = panels.find((p) => p.id === id) || panels[0];
+  if (current === panel.id) return;
+  current = panel.id;
+
+  panels.forEach((p) => p.classList.toggle("on", p === panel));
+  document.querySelectorAll(".tab").forEach((t) => {
+    const on = t.dataset.f === panel.id;
+    t.classList.toggle("on", on);
+    t.setAttribute("aria-selected", on);
+    if (on) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+  document.querySelectorAll(".file").forEach((f) => f.classList.toggle("on", f.dataset.f === panel.id));
+
+  titleEl.textContent = panel.dataset.file;
+  codeEl.scrollTop = 0;
+  gutEl.textContent = Array.from({ length: lineCount() }, (_, i) => i + 1).join("\n");
+  typeCommand(panel);
+
+  if (updateHash && location.hash !== "#" + panel.id) history.replaceState(null, "", "#" + panel.id);
+}
+
+tabsEl.addEventListener("click", (e) => {
+  const t = e.target.closest(".tab");
+  if (t) show(t.dataset.f);
+});
+document.getElementById("explorer").addEventListener("click", (e) => {
+  const f = e.target.closest(".file");
+  if (!f) return;
+  e.preventDefault();
+  show(f.dataset.f);
+});
+window.addEventListener("hashchange", () => show(location.hash.slice(1), false));
+window.addEventListener("resize", () => {
+  gutEl.textContent = Array.from({ length: lineCount() }, (_, i) => i + 1).join("\n");
+});
+
+show(location.hash.slice(1) || "about", false);

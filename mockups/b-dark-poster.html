@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup B — Dark Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0a0a0a; --red:#ec2227; --paper:#efeee9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter, sans-serif; color:#fff; overflow-x:hidden;
+    background:#0a0a0a;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.06), transparent 40%),
+      radial-gradient(ellipse at 80% 60%, rgba(255,255,255,.04), transparent 45%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px); }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 32px; }
+  .disp { font-family:"Archivo Black", sans-serif; letter-spacing:-.03em; line-height:.88; }
+  .outline { color:transparent; -webkit-text-stroke:2px #fff; }
+  .duo { position:relative; background:var(--red); }
+  .duo img { filter:grayscale(1) contrast(1.25) brightness(1.05); mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover; }
+
+  nav { display:flex; justify-content:space-between; align-items:center; padding:22px 32px; font-size:12px; font-weight:700; letter-spacing:.1em; }
+  nav div { display:flex; gap:28px; color:#aaa; }
+  nav b { background:var(--red); padding:6px 10px; }
+
+  .hero { position:relative; height:720px; overflow:hidden; }
+  .hero .l1 { position:absolute; top:40px; left:32px; font-size:15vw; z-index:1; }
+  .hero .l2 { position:absolute; bottom:40px; right:32px; font-size:15vw; z-index:3; }
+  .hero .ph { position:absolute; left:50%; top:60px; transform:translateX(-50%) rotate(-2deg); width:380px; height:520px; z-index:2;
+    clip-path:polygon(2% 3%,20% 0,45% 2%,70% 0,98% 3%,100% 30%,97% 60%,100% 97%,75% 100%,50% 97%,25% 100%,0 98%,3% 65%,0 30%); }
+  .tag { position:absolute; z-index:4; font:400 26px "Permanent Marker"; color:var(--red); }
+  .stickers { position:absolute; left:32px; bottom:60px; z-index:4; display:flex; flex-direction:column; gap:6px; }
+  .stickers span { background:#fff; color:#000; font:800 11px Inter; letter-spacing:.12em; padding:6px 10px; width:max-content; }
+  .stickers span:nth-child(2) { background:var(--red); color:#fff; rotate:-2deg; }
+
+  .paper { position:relative; background:var(--paper); color:var(--ink); padding:56px 52px;
+    clip-path:polygon(0 2%,6% 0,14% 1.5%,25% 0,38% 2%,52% 0,66% 1.5%,80% 0,92% 2%,100% 0,99% 25%,100% 52%,99% 78%,100% 100%,88% 98.5%,72% 100%,58% 98%,42% 100%,28% 98.5%,12% 100%,0 98%,1% 70%,0 40%); }
+  .tape { position:absolute; width:130px; height:30px; background:rgba(236,34,39,.85); z-index:5; }
+
+  .about { display:grid; grid-template-columns:1.3fr 1fr; gap:40px; margin:60px auto 0; align-items:start; }
+  .about .ph2 { aspect-ratio:3/4; }
+  .about h2 { font-size:90px; margin-bottom:18px; }
+  .about p { font-size:14px; line-height:1.65; margin-bottom:12px; }
+  .edu { margin-top:24px; border-top:3px solid var(--ink); padding-top:14px; font-size:13px; }
+  .edu div { display:flex; justify-content:space-between; margin-bottom:8px; } .edu em { color:var(--red); font-style:normal; font-weight:800; }
+
+  h3.sec { font-size:56px; margin:110px 0 30px; }
+  .stamps { display:flex; flex-wrap:wrap; gap:12px; }
+  .stamps span { border:2px solid #fff; padding:10px 16px; font:800 12px Inter; letter-spacing:.1em; }
+  .stamps span:nth-child(3n) { background:var(--red); border-color:var(--red); }
+  .stamps span:nth-child(4n) { background:#fff; color:#000; rotate:-2deg; }
+
+  .tickets { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .ticket { background:var(--paper); color:var(--ink); display:grid; grid-template-columns:110px 1fr; position:relative; }
+  .ticket .d { background:var(--red); color:#fff; font:400 18px "Archivo Black"; padding:20px 14px; line-height:1.1; border-right:3px dashed var(--paper); }
+  .ticket .b { padding:20px 22px; } .ticket b { font-family:"Archivo Black"; font-size:18px; display:block; } .ticket small { color:#555; }
+
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .card { position:relative; background:#fff; padding:14px; color:#000; }
+  .card:nth-child(1) { rotate:-1.5deg; } .card:nth-child(2) { rotate:1.5deg; margin-top:40px; }
+  .card img { aspect-ratio:3/2; object-fit:cover; width:100%; }
+  .card div { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+  .card b { font-family:"Archivo Black"; font-size:18px; } .card i { font-style:normal; font-family:"Archivo Black"; color:var(--red); font-size:28px; }
+
+  .contact { margin-top:130px; background:var(--red); padding:90px 0; text-align:center;
+    clip-path:polygon(0 30px,8% 0,18% 24px,30% 4px,42% 28px,55% 2px,68% 26px,80% 4px,92% 26px,100% 6px,100% 100%,0 100%); }
+  .contact h2 { font-size:9vw; }
+  .contact a { display:inline-block; margin-top:30px; background:#000; color:#fff; padding:18px 30px; font:800 13px Inter; letter-spacing:.12em; text-decoration:none; }
+</style>
+</head>
+<body>
+<nav><b>LH ✦ PORTFOLIO</b><div><span>ABOUT</span><span>STACK</span><span>EXPERIENCE</span><span>PROJECTS</span><span>CONTACT</span></div></nav>
+
+<section class="hero wrap">
+  <div class="l1 disp">LUQMANUL</div>
+  <div class="ph duo"><img src="../assets/images/pic1.png" alt=""></div>
+  <div class="l2 disp outline">HAKIM</div>
+  <div class="tag" style="top:120px;right:90px;rotate:8deg">web dev ✦ 2026</div>
+  <div class="stickers"><span>WEB DEVELOPER</span><span>DAMANSARA PERDANA, MY</span><span>OPEN FOR WORK</span></div>
+</section>
+
+<section class="wrap">
+  <div class="about">
+    <div class="paper">
+      <div class="tape" style="top:-6px;left:40px;rotate:-6deg"></div>
+      <h2 class="disp">HELLO.</h2>
+      <p><b>Hi, I'm Luqmanul Hakim.</b></p>
+      <p>A web developer who enjoys building simple, useful websites and systems. I like making things that work well and are easy to use.</p>
+      <p>A developer who cares about <b style="color:var(--red)">how it works</b>, not just how it looks.</p>
+      <div class="edu">
+        <div><span><b>B.Sc. Information Technology</b> · UiTM Shah Alam</span><em>2023–2026</em></div>
+        <div><span><b>Matriculation, Physical Science</b> · KMP</span><em>2020–2022</em></div>
+      </div>
+    </div>
+    <div class="ph2 duo" style="rotate:2deg"><img src="../assets/images/dp.jpeg" alt=""></div>
+  </div>
+
+  <h3 class="sec disp">SKILLS <span class="outline">/ STACK</span></h3>
+  <div class="stamps">
+    <span>HTML &amp; CSS</span><span>JAVASCRIPT</span><span>TAILWIND</span><span>BOOTSTRAP</span><span>PHP</span><span>CODEIGNITER</span>
+    <span>LARAVEL</span><span>JAVA</span><span>VSCODE</span><span>GITLAB</span><span>GITHUB</span><span>SQLYOG</span><span>DBNGIN</span>
+  </div>
+
+  <h3 class="sec disp">EXPERIENCE</h3>
+  <div class="tickets">
+    <div class="ticket"><div class="d">DEC 2026<br>— NOW</div><div class="b"><b>Freelance Developer</b><small>Self-employed</small></div></div>
+    <div class="ticket"><div class="d">APR —<br>AUG 2026</div><div class="b"><b>System Developer Intern</b><small>Smap Solutions Sdn. Bhd. · Bangi</small></div></div>
+  </div>
+
+  <h3 class="sec disp">SELECTED <span class="outline">WORK</span></h3>
+  <div class="cards">
+    <div class="card"><div class="tape" style="top:-12px;left:45%;rotate:4deg;width:90px"></div><img src="../assets/images/bake.jpeg" alt=""><div><b>EMA BAKERY</b><i>01</i></div></div>
+    <div class="card"><div class="tape" style="top:-12px;left:30%;rotate:-5deg;width:90px"></div><img src="../assets/images/bowling.jpeg" alt=""><div><b>PINPOINT BOWLING</b><i>02</i></div></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2 class="disp">LET'S BUILD<br>SOMETHING.</h2>
+  <a href="#">WHATSAPP ME ⟶</a>
+</section>
+</body>
+</html>

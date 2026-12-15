@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup A — Paper Collage</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#0c0c0c; --red:#ec2227; --paper:#ececea; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter, sans-serif; color:var(--ink); overflow-x:hidden;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 15% 8%, rgba(255,255,255,.95), transparent 42%),
+      radial-gradient(ellipse at 85% 35%, rgba(0,0,0,.06), transparent 50%),
+      linear-gradient(rgba(0,0,0,.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.075) 1px, transparent 1px);
+    background-size:100% 100%,100% 100%,26px 26px,26px 26px; }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 32px; }
+  .disp { font-family:"Archivo Black", sans-serif; letter-spacing:-.03em; line-height:.92; }
+
+  nav { display:flex; justify-content:space-between; padding:22px 32px; font-size:12px; font-weight:700; letter-spacing:.08em; }
+  nav div { display:flex; gap:28px; }
+
+  .hero { text-align:center; padding:40px 0 50px; }
+  .top { display:flex; justify-content:space-between; font-family:"Archivo Black"; font-size:18px; }
+  .title { font-size:clamp(60px,13.5vw,190px); display:flex; justify-content:center; align-items:center; white-space:nowrap; }
+  .o { width:.98em; height:1.08em; border-radius:50%; border:.045em solid var(--ink); overflow:hidden; background:#fff; }
+  .o img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; transform:scale(1.35); transform-origin:50% 30%; }
+  .arrow { font-family:Caveat; font-size:34px; margin-top:4px; }
+  .sparks { font-size:34px; letter-spacing:.4em; margin-top:30px; }
+
+  .hello { display:grid; grid-template-columns:240px 1.2fr 1fr; gap:48px; padding:50px 0 150px; }
+  .sel { position:relative; border:1.5px solid var(--red); }
+  .sel img { aspect-ratio:9/16; object-fit:cover; width:100%; }
+  .sel i { position:absolute; width:9px; height:9px; background:#fff; border:1.5px solid var(--red); }
+  h2.big { font-size:84px; margin-bottom:18px; }
+  h3 { font-family:"Archivo Black"; font-size:24px; margin:30px 0 12px; }
+  p { font-size:13.5px; line-height:1.6; margin-bottom:12px; }
+  .row { display:flex; justify-content:space-between; font-size:13px; margin-bottom:10px; }
+  .row em { color:var(--red); font-style:normal; font-weight:700; }
+  .tiles { display:grid; grid-template-columns:repeat(4,58px); gap:10px; }
+  .tiles span { height:58px; border-radius:12px; display:grid; place-items:center; color:#fff; font:800 13px Inter; }
+  .exp b { display:block; font-size:12px; } .exp small { display:block; font-size:11px; color:#666; margin-bottom:12px; }
+
+  .band { position:relative; background:#0c0c0c; height:560px; margin-top:-80px; overflow:hidden;
+    clip-path:polygon(0 26px,4% 6px,9% 24px,14% 4px,20% 22px,26% 6px,32% 26px,38% 4px,44% 22px,50% 8px,56% 26px,62% 6px,68% 24px,74% 4px,80% 22px,86% 8px,92% 26px,100% 8px,100% calc(100% - 12px),94% calc(100% - 28px),88% calc(100% - 6px),82% calc(100% - 26px),76% calc(100% - 4px),70% calc(100% - 24px),64% calc(100% - 6px),58% calc(100% - 28px),52% calc(100% - 8px),46% calc(100% - 26px),40% calc(100% - 4px),34% calc(100% - 22px),28% calc(100% - 8px),22% calc(100% - 28px),16% calc(100% - 6px),10% calc(100% - 24px),4% calc(100% - 4px),0 calc(100% - 20px)); }
+  .band .word { position:absolute; top:50%; left:-3vw; transform:translateY(-48%); font-size:20vw; color:#f2f2ef; white-space:nowrap; }
+  .band .pt { position:absolute; left:50%; bottom:30px; transform:translateX(-50%); width:340px; aspect-ratio:3/4; }
+  .band .pt::before { content:""; position:absolute; inset:-14px -14px 0; background:var(--red); border-radius:46% 46% 0 0/34% 34% 0 0; }
+  .band .pt img { position:relative; width:100%; height:100%; object-fit:cover; border-radius:46% 46% 0 0/34% 34% 0 0; }
+  .band .sp { position:absolute; right:5%; bottom:16%; color:#fff; font-size:56px; letter-spacing:.3em; }
+
+  .work { position:relative; margin-top:-46px; padding:120px 0 120px; background:#f5f5f3;
+    background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px); background-size:26px 26px;
+    clip-path:polygon(0 18px,5% 40px,11% 12px,17% 38px,23% 10px,30% 36px,37% 14px,44% 40px,51% 12px,58% 38px,65% 10px,72% 36px,79% 14px,86% 40px,93% 12px,100% 34px,100% 100%,0 100%); }
+  .work h2 { font-size:72px; text-align:center; margin-bottom:50px; }
+  .polas { display:flex; justify-content:center; gap:40px; }
+  .pola { background:#fff; padding:12px 12px 18px; width:360px; box-shadow:0 14px 30px rgba(0,0,0,.2); }
+  .pola:nth-child(1) { rotate:-3deg; } .pola:nth-child(2) { rotate:2.5deg; margin-top:30px; }
+  .pola img { aspect-ratio:3/2; object-fit:cover; width:100%; }
+  .pola b { display:block; font-family:"Archivo Black"; margin-top:12px; } .pola small { color:#666; font-size:11px; letter-spacing:.08em; }
+
+  .contact { text-align:center; padding:40px 0 100px; background:#f5f5f3; }
+  .contact h2 { font-size:80px; }
+  .btn { display:inline-block; margin-top:28px; background:var(--ink); color:#fff; padding:16px 28px; font:800 12px Inter; letter-spacing:.1em; text-decoration:none; box-shadow:6px 6px 0 var(--red); }
+</style>
+</head>
+<body>
+<nav><b>LUQMANUL HAKIM</b><div><span>ABOUT</span><span>STACK</span><span>EXPERIENCE</span><span>PROJECTS</span><span>CONTACT</span></div></nav>
+
+<section class="hero wrap">
+  <div class="top"><span>WEB DEVELOPER</span><span>2026</span></div>
+  <h1 class="title disp"><span>PORTF</span><span class="o"><img src="../assets/images/pic1.png" alt=""></span><span>LIO</span></h1>
+  <div class="arrow">↑ that's me</div>
+  <div class="sparks">✸✦♣</div>
+</section>
+
+<section class="wrap hello">
+  <div class="sel"><img src="../assets/images/dp.jpeg" alt="">
+    <i style="top:-5px;left:-5px"></i><i style="top:-5px;right:-5px"></i><i style="bottom:-5px;left:-5px"></i><i style="bottom:-5px;right:-5px"></i>
+    <i style="top:calc(50% - 5px);left:-5px"></i><i style="top:calc(50% - 5px);right:-5px"></i><i style="top:-5px;left:calc(50% - 5px)"></i><i style="bottom:-5px;left:calc(50% - 5px)"></i></div>
+  <div>
+    <h2 class="big disp">HELLO</h2>
+    <p><b>Hi, I'm Luqmanul Hakim.</b></p>
+    <p>A web developer who enjoys building simple, useful websites and systems. I like making things that work well and are easy to use.</p>
+    <h3>EDUCATION</h3>
+    <div class="row"><span><b>B.Sc. Information Technology</b><br>UiTM Shah Alam</span><em>2023 – 2026</em></div>
+    <div class="row"><span><b>Matriculation, Physical Science</b><br>Pahang Matriculation College</span><em>2020 – 2022</em></div>
+  </div>
+  <div>
+    <h3 style="margin-top:0">SKILLS</h3>
+    <div class="tiles">
+      <span style="background:#e34c26">HTML</span><span style="background:#f0c419;color:#111">JS</span><span style="background:#38bdf8">TW</span><span style="background:#7952b3">BS</span>
+      <span style="background:#777bb3">PHP</span><span style="background:#dd4814">CI</span><span style="background:#ff2d20">LRV</span><span style="background:#0d0d0d">GIT</span>
+    </div>
+    <h3>EXPERIENCE</h3>
+    <div class="exp"><b>Dec 2026 · Present</b><b>Freelance Developer</b><small>Self-employed</small></div>
+    <div class="exp"><b>Apr 2026 · Aug 2026</b><b>System Developer Intern</b><small>Smap Solutions Sdn. Bhd. · Bangi</small></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="word disp">LUQMANUL HAKIM</div>
+  <div class="pt"><img src="../assets/images/pic1.png" alt=""></div>
+  <div class="sp">✸✦♣</div>
+</section>
+
+<section class="work">
+  <h2 class="disp">THE WORK</h2>
+  <div class="polas">
+    <div class="pola"><img src="../assets/images/bake.jpeg" alt=""><b>EMA BAKERY</b><small>LANDING PAGE</small></div>
+    <div class="pola"><img src="../assets/images/bowling.jpeg" alt=""><b>PINPOINT BOWLING</b><small>BOWLING WEBSITE</small></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2 class="disp">LET'S WORK<br>TOGETHER <span style="color:var(--red)">✦</span></h2>
+  <a class="btn" href="#">WHATSAPP ME ⟶</a>
+</section>
+</body>
+</html>

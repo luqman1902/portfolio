@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup E — IDE</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0b0b0d; --p1:#111114; --p2:#16161a; --ln:#26262b; --fg:#e6e6e6; --mut:#6b6b73; --acc:#b6f23d; --str:#b6f23d; --kw:#ffffff; --cm:#55555c; --num:#f2c94c; --prop:#a8b3c4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { background:#050506; color:var(--fg); font:400 13px/1.7 "JetBrains Mono", monospace; display:grid; place-items:center; padding:28px; }
+  .win { width:min(1240px,100%); height:min(820px, calc(100vh - 56px)); min-height:640px; background:var(--bg); border:1px solid var(--ln); border-radius:12px; overflow:hidden;
+    display:grid; grid-template-rows:38px 1fr 24px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .title { display:flex; align-items:center; gap:8px; padding:0 14px; background:var(--p1); border-bottom:1px solid var(--ln); font-size:12px; color:var(--mut); }
+  .title i { width:12px; height:12px; border-radius:50%; } .title .t { margin:0 auto; }
+  .main { display:grid; grid-template-columns:48px 220px 1fr; min-height:0; }
+  .act { background:var(--p1); border-right:1px solid var(--ln); display:flex; flex-direction:column; align-items:center; gap:18px; padding-top:14px; color:var(--mut); font-size:16px; }
+  .act .on { color:var(--fg); border-left:2px solid var(--acc); padding-left:10px; margin-left:-12px; }
+  .side { background:var(--p1); border-right:1px solid var(--ln); padding:10px 0; font-size:12.5px; overflow:auto; }
+  .side h6 { font-size:10.5px; font-weight:500; letter-spacing:.12em; color:var(--mut); padding:4px 16px 10px; }
+  .file { display:flex; gap:8px; padding:3px 16px 3px 26px; cursor:pointer; color:#bdbdc4; }
+  .file:hover { background:var(--p2); } .file.on { background:#1d1d22; color:#fff; }
+  .file b { font-weight:400; width:16px; text-align:center; } .dir { padding:3px 16px; color:#ddd; }
+  .side .who { margin:22px 16px 0; padding:14px; border:1px dashed var(--ln); border-radius:8px; }
+  .who img { width:56px; height:56px; border-radius:8px; object-fit:cover; object-position:top; filter:grayscale(1); margin-bottom:10px; }
+  .who b { display:block; font-weight:500; } .who small { color:var(--mut); font-size:11px; }
+  .dotg { display:inline-block; width:7px; height:7px; background:var(--acc); border-radius:50%; margin-right:6px; box-shadow:0 0 8px var(--acc); }
+
+  .ed { display:grid; grid-template-rows:36px 1fr 190px; min-width:0; min-height:0; }
+  .tabs { display:flex; background:var(--p1); border-bottom:1px solid var(--ln); overflow:hidden; }
+  .tab { padding:0 18px; display:flex; align-items:center; gap:8px; border-right:1px solid var(--ln); color:var(--mut); cursor:pointer; font-size:12px; white-space:nowrap; }
+  .tab.on { background:var(--bg); color:#fff; box-shadow:inset 0 2px 0 var(--acc); }
+  .code { display:grid; grid-template-columns:52px 1fr 80px; overflow:auto; min-height:0; }
+  .gut { color:#3d3d44; text-align:right; padding:16px 14px 16px 0; user-select:none; white-space:pre; }
+  pre { padding:16px 0; font:inherit; white-space:pre-wrap; }
+  .mini { border-left:1px solid var(--ln); padding:16px 10px; opacity:.35; }
+  .mini i { display:block; height:3px; background:#888; margin-bottom:4px; border-radius:2px; }
+  .k { color:var(--kw); font-weight:700; } .s { color:var(--str); } .c { color:var(--cm); font-style:italic; } .n { color:var(--num); } .p { color:var(--prop); } .f { color:#7fd1ff; }
+  .big { font-family:Silkscreen, monospace; font-size:clamp(30px,4vw,52px); line-height:1.05; color:#fff; display:block; margin:6px 0 10px; }
+  .proj { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:20px 26px 20px 0; }
+  .card { border:1px solid var(--ln); border-radius:8px; overflow:hidden; background:var(--p1); text-decoration:none; color:inherit; transition:.2s; }
+  .card:hover { border-color:var(--acc); transform:translateY(-3px); }
+  .card img { aspect-ratio:16/9; object-fit:cover; width:100%; filter:grayscale(1); transition:.3s; } .card:hover img { filter:none; }
+  .card div { padding:12px 14px; } .card b { color:#fff; font-weight:500; } .card small { display:block; color:var(--mut); }
+
+  .term { border-top:1px solid var(--ln); background:var(--p1); display:grid; grid-template-rows:30px 1fr; min-height:0; }
+  .term .th { display:flex; gap:22px; padding:0 16px; align-items:center; font-size:11px; letter-spacing:.1em; color:var(--mut); border-bottom:1px solid var(--ln); }
+  .term .th .on { color:#fff; border-bottom:1px solid var(--acc); padding-bottom:6px; margin-top:6px; }
+  .term pre { padding:10px 16px; overflow:auto; }
+  .pr { color:var(--acc); } .cur { display:inline-block; width:8px; height:15px; background:var(--fg); vertical-align:-2px; animation:b 1s steps(1) infinite; }
+  @keyframes b { 50% { opacity:0; } }
+  .status { background:var(--acc); color:#0b0b0d; display:flex; gap:18px; align-items:center; padding:0 12px; font-size:11px; font-weight:500; }
+  .status span:nth-child(3) { margin-left:auto; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="title"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">luqmanul-hakim — portfolio — <span id="tt">about.ts</span></span></div>
+  <div class="main">
+    <div class="act"><span class="on">▤</span><span>⌕</span><span>⎇</span><span>▷</span><span>⧉</span></div>
+    <aside class="side">
+      <h6>EXPLORER</h6>
+      <div class="dir">▾ portfolio</div>
+      <div class="file on" data-f="about"><b style="color:#3b82f6">TS</b>about.ts</div>
+      <div class="file" data-f="stack"><b style="color:var(--num)">{}</b>stack.json</div>
+      <div class="file" data-f="exp"><b style="color:#aaa">≡</b>experience.log</div>
+      <div class="file" data-f="proj"><b style="color:#e34c26">◇</b>projects.html</div>
+      <div class="file" data-f="contact"><b style="color:var(--acc)">$</b>contact.sh</div>
+      <div class="who">
+        <img src="../assets/images/pic1.png" alt="">
+        <b>Luqmanul Hakim</b><small>Web Developer</small><br><small><span class="dotg"></span>available for work</small>
+      </div>
+    </aside>
+    <div class="ed">
+      <div class="tabs" id="tabs"></div>
+      <div class="code"><div class="gut" id="gut"></div><div id="view"></div><div class="mini" id="mini"></div></div>
+      <div class="term">
+        <div class="th"><span class="on">TERMINAL</span><span>PROBLEMS <b style="color:var(--acc)">0</b></span><span>OUTPUT</span></div>
+        <pre id="term"></pre>
+      </div>
+    </div>
+  </div>
+  <div class="status"><span>⎇ main</span><span>✓ 0 errors</span><span>Damansara Perdana, MY</span><span>UTF-8</span><span>Ln <span id="ln">1</span>, Col 1</span></div>
+</div>
+
+<script>
+const files = {
+  about: { name:"about.ts", html:`<pre><span class="c">// Hello, world. 👋</span>
+<span class="big">LUQMANUL<br>HAKIM</span><span class="k">const</span> <span class="f">developer</span> = {
+  <span class="p">name</span>: <span class="s">"Luqmanul Hakim"</span>,
+  <span class="p">role</span>: <span class="s">"Web Developer"</span>,
+  <span class="p">location</span>: <span class="s">"Damansara Perdana, Malaysia"</span>,
+  <span class="p">bio</span>: <span class="s">"I enjoy building simple, useful websites and systems.
+        I like making things that work well and are easy to use."</span>,
+  <span class="p">motto</span>: <span class="s">"Good design is not just how it looks, but how it works."</span>,
+  <span class="p">education</span>: [
+    { <span class="p">degree</span>: <span class="s">"B.Sc. in Information Technology"</span>, <span class="p">at</span>: <span class="s">"UiTM Shah Alam"</span>, <span class="p">years</span>: <span class="s">"2023–2026"</span> },
+    { <span class="p">degree</span>: <span class="s">"Matriculation in Physical Science"</span>, <span class="p">at</span>: <span class="s">"Pahang Matriculation College"</span>, <span class="p">years</span>: <span class="s">"2020–2022"</span> },
+  ],
+};
+
+<span class="k">export default</span> developer;</pre>` },
+  stack: { name:"stack.json", html:`<pre>{
+  <span class="p">"frontend"</span>: [<span class="s">"HTML &amp; CSS"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Tailwind CSS"</span>, <span class="s">"Bootstrap"</span>],
+  <span class="p">"backend"</span>:  [<span class="s">"PHP"</span>, <span class="s">"CodeIgniter"</span>, <span class="s">"Laravel"</span>, <span class="s">"Java"</span>],
+  <span class="p">"tooling"</span>:  [<span class="s">"VSCode"</span>, <span class="s">"Gitlab"</span>, <span class="s">"Github"</span>, <span class="s">"SQLyog"</span>, <span class="s">"DBngin"</span>],
+  <span class="p">"total"</span>: <span class="n">13</span>
+}</pre>` },
+  exp: { name:"experience.log", html:`<pre><span class="c"># git log --career</span>
+
+<span class="n">commit</span> <span class="s">a1f9c03</span>  <span class="c">(HEAD -> main)</span>
+<span class="k">Role:</span>   Freelance Developer · Self-employed
+<span class="k">Date:</span>   December 2026 — Present
+
+    - Develop responsive and modern websites based on client requirements.
+    - Handle website deployment and provide ongoing maintenance.
+
+<span class="n">commit</span> <span class="s">7e02b6d</span>
+<span class="k">Role:</span>   System Developer Intern · Smap Solutions Sdn. Bhd., Bangi
+<span class="k">Date:</span>   April 2026 — August 2026
+
+    - Developed and enhanced enterprise web-based management systems
+      using PHP and the CodeIgniter 3 MVC framework.
+    - Modules: payroll, attendance, leave, invoicing, reporting,
+      and educational management systems.</pre>` },
+  proj: { name:"projects.html", html:`<pre><span class="c">&lt;!-- live preview --&gt;</span></pre><div class="proj">
+    <a class="card" href="https://bakery-landing.luqkim29.workers.dev/" target="_blank" rel="noopener"><img src="../assets/images/bake.jpeg" alt=""><div><b>01 · Ema Bakery</b><small>Landing page ↗</small></div></a>
+    <a class="card" href="https://pinpoint-bowling-20r.pages.dev/" target="_blank" rel="noopener"><img src="../assets/images/bowling.jpeg" alt=""><div><b>02 · Pinpoint Bowling</b><small>Bowling website ↗</small></div></a>
+  </div>` },
+  contact: { name:"contact.sh", html:`<pre><span class="c">#!/bin/bash
+# Got an idea? Let's talk.</span>
+
+<span class="k">EMAIL</span>=<span class="s">"luqkim29@gmail.com"</span>
+<span class="k">WHATSAPP</span>=<span class="s">"+60 10 800 1902"</span>
+<span class="k">GITHUB</span>=<span class="s">"github.com/luqman1902"</span>
+<span class="k">LINKEDIN</span>=<span class="s">"linkedin.com/in/luqmanul-hakim-1b0138346"</span>
+
+<span class="f">echo</span> <span class="s">"Tell me what you want to build."</span></pre>` },
+};
+const order = ["about","stack","exp","proj","contact"];
+const termLines = {
+  about:"whoami", stack:"cat stack.json | jq '.total'", exp:"git log --career --oneline",
+  proj:"open projects.html", contact:"./contact.sh"
+};
+const termOut = {
+  about:"luqmanul-hakim  —  web developer @ damansara perdana", stack:"13",
+  exp:"a1f9c03 freelance developer (2026—now)\n7e02b6d system developer intern @ smap solutions (2026)",
+  proj:"opening 2 live projects…", contact:"Tell me what you want to build."
+};
+let typing;
+function show(k){
+  document.querySelectorAll(".file").forEach(f=>f.classList.toggle("on", f.dataset.f===k));
+  document.getElementById("tabs").innerHTML = order.map(o=>`<div class="tab ${o===k?"on":""}" data-f="${o}">${files[o].name}</div>`).join("");
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.f));
+  const v = document.getElementById("view"); v.innerHTML = files[k].html;
+  document.getElementById("tt").textContent = files[k].name;
+  const lines = Math.max(24, Math.ceil(v.scrollHeight/22));
+  document.getElementById("gut").textContent = Array.from({length:lines},(_,i)=>i+1).join("\n");
+  document.getElementById("mini").innerHTML = Array.from({length:30},()=>`<i style="width:${30+Math.random()*60}%"></i>`).join("");
+  document.getElementById("ln").textContent = lines;
+  const t = document.getElementById("term"); clearInterval(typing);
+  const cmd = termLines[k]; let i = 0;
+  const base = `<span class="pr">luqman@portfolio</span>:<span style="color:#7fd1ff">~</span>$ `;
+  typing = setInterval(()=>{
+    i++; t.innerHTML = base + cmd.slice(0,i) + '<span class="cur"></span>';
+    if(i>=cmd.length){ clearInterval(typing); t.innerHTML = base + cmd + "\n" + termOut[k] + "\n" + base + '<span class="cur"></span>'; }
+  }, 45);
+}
+document.querySelectorAll(".file").forEach(f=>f.onclick=()=>show(f.dataset.f));
+show("about");
+</script>
+</body>
+</html>
